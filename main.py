@@ -137,6 +137,13 @@ def convert(category: str, value: float, from_unit: str, to_unit: str) -> float:
     return base / units[to_unit][1]
 
 
+@app.after_request
+def add_cors_headers(response):
+    # Lets index.html work when opened from a file or another local dev server.
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
+
+
 @app.get("/")
 def index():
     return send_from_directory(BASE_DIR, "index.html")
